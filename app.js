@@ -1,0 +1,7 @@
+const $=s=>document.querySelector(s);
+const prices={starter:999,pro:2499,elite:4499,annual:7999};
+document.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{$('[name="plan"]').value=b.dataset.plan;$("#registerForm").scrollIntoView({behavior:"smooth"});}));
+async function sendForm(form,url,msg){const data=Object.fromEntries(new FormData(form));try{const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();msg.textContent=j.message||j.error||"Request complete.";msg.style.color=r.ok?"#8be28b":"#ff8b70";if(r.ok)form.reset();}catch{msg.textContent="Connection problem. Please try again.";}}
+$("#registerForm").addEventListener("submit",e=>{e.preventDefault();sendForm(e.target,"/api/register",$("#registerMsg"));});
+$("#enquiryForm").addEventListener("submit",e=>{e.preventDefault();sendForm(e.target,"/api/enquiry",$("#enquiryMsg"));});
+let gu=false;$("#lang").addEventListener("click",()=>{gu=!gu;$("#lang").textContent=gu?"English":"ગુજરાતી";$("#heroText").textContent=gu?"મજબૂતીની શરૂઆત એક નિર્ણયથી થાય છે. આજે તમારો નિર્ણય લો.":"Strength begins with a decision. Make yours today.";$("#aboutTitle").textContent=gu?"માત્ર જિમથી પણ વધુ.":"MORE THAN A GYM.";$("#aboutText").textContent=gu?"સતત પ્રયત્ન, આત્મવિશ્વાસ અને પ્રગતિ માટે બનાવેલી ડેમો ફિટનેસ બ્રાન્ડ.":"A demo fitness brand built around consistency, confidence and progress.";});
