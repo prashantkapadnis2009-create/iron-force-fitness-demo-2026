@@ -1,15 +1,332 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IRON FORCE FITNESS | Build Your Legacy</title><meta name="description" content="IRON FORCE FITNESS — training, strength and fitness in Surat.">
-<link rel="stylesheet" href="/style.css"></head><body>
-<header><a class="logo" href="#">IRON FORCE <span>FITNESS</span></a><nav><a href="#about">About</a><a href="#plans">Plans</a><a href="#contact">Contact</a><a href="/admin.html">Owner Login</a><button id="lang">ગુજરાતી</button></nav></header>
-<section class="hero"><p class="eyebrow">SURAT • TRAIN STRONGER</p><h1>BUILD YOUR<br><em>LEGACY.</em></h1><p id="heroText">Strength begins with a decision. Make yours today.</p><a class="btn" href="#plans">EXPLORE MEMBERSHIPS</a></section>
-<section id="about" class="section"><p class="eyebrow">WHO WE ARE</p><h2 id="aboutTitle">MORE THAN A GYM.</h2><p id="aboutText">A demo fitness brand built around consistency, confidence and progress. Replace this text with the real gym story before launch.</p></section>
-<section id="plans" class="section dark"><p class="eyebrow">MEMBERSHIPS</p><h2>CHOOSE YOUR PLAN</h2><div class="cards">
-<article><h3>STARTER</h3><p>1 Month</p><strong>₹999</strong><button data-plan="starter">Register</button></article>
-<article><h3>PRO</h3><p>3 Months</p><strong>₹2,499</strong><button data-plan="pro">Register</button></article>
-<article><h3>ELITE</h3><p>6 Months</p><strong>₹4,499</strong><button data-plan="elite">Register</button></article>
-<article><h3>ANNUAL</h3><p>12 Months</p><strong>₹7,999</strong><button data-plan="annual">Register</button></article></div>
-<form id="registerForm" class="form"><h3>MEMBERSHIP REGISTRATION</h3><input name="name" placeholder="Full name" required><input name="phone" placeholder="Phone number" required><input name="email" type="email" placeholder="Email (optional)"><select name="plan" required><option value="">Select plan</option><option value="starter">Starter</option><option value="pro">Pro</option><option value="elite">Elite</option><option value="annual">Annual</option></select><button class="btn" type="submit">SUBMIT REGISTRATION</button><p id="registerMsg" role="status"></p></form></section>
-<section id="contact" class="section"><p class="eyebrow">GET IN TOUCH</p><h2>START A CONVERSATION.</h2><form id="enquiryForm" class="form"><input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone number" required><input name="email" type="email" placeholder="Email (optional)"><textarea name="message" placeholder="How can we help?"></textarea><button class="btn">SEND ENQUIRY</button><p id="enquiryMsg" role="status"></p></form></section>
-<footer>© 2026 IRON FORCE FITNESS — DEMO BRAND. <span>BUILD YOUR LEGACY.</span><p>Privacy: Information submitted here is used only for demo enquiries and registrations. Do not enter sensitive information.</p></footer><script src="/app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON FORCE FITNESS | Surat</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:#080808;
+color:white;
+}
+:root{--red:#ff2525;--dark:#111}
+header{
+position:sticky;top:0;z-index:100;
+background:#080808ee;
+padding:18px 7%;
+display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #292929;
+}
+.logo{font-size:22px;font-weight:900;color:white}
+.logo span{color:var(--red)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--red)}
+button{
+background:var(--red);color:white;border:0;
+padding:12px 20px;border-radius:5px;
+font-weight:bold;cursor:pointer;
+}
+button:hover{background:#c90000}
+.hero{
+min-height:620px;display:flex;align-items:center;
+padding:70px 8%;
+background:
+linear-gradient(90deg,#000 10%,#000b 55%,#0005),
+url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600')
+center/cover;
+}
+.hero-content{max-width:650px}
+.tag{color:var(--red);font-weight:bold;letter-spacing:4px}
+h1{font-size:clamp(45px,8vw,85px);line-height:1.05;margin:20px 0}
+h1 span{color:var(--red)}
+.hero p{color:#ccc;font-size:18px;line-height:1.7;margin-bottom:25px}
+section{padding:85px 8%}
+.heading{text-align:center;margin-bottom:45px}
+.heading h2{font-size:38px}
+.heading span{color:var(--red)}
+.heading p{color:#aaa;margin-top:12px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about img{width:100%;border-radius:10px}
+.about h2{font-size:38px;margin-bottom:20px}
+.about p{color:#bbb;line-height:1.9}
+.stats{display:flex;gap:30px;margin-top:25px;flex-wrap:wrap}
+.stats strong{display:block;font-size:30px;color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{
+background:#151515;border:1px solid #292929;
+padding:30px;border-radius:10px;transition:.3s;
+}
+.card:hover{transform:translateY(-8px);border-color:var(--red)}
+.card h3{font-size:22px;margin-bottom:15px}
+.card p{color:#aaa;line-height:1.7}
+.price{font-size:35px;color:var(--red);margin:20px 0}
+.price small{font-size:14px;color:#aaa}
+ul{list-style:none;margin:20px 0}
+li{padding:9px 0;color:#ccc}
+li:before{content:"✓ ";color:var(--red);font-weight:bold}
+.trainer{
+background:linear-gradient(120deg,#1b0808,#101010);
+text-align:center;
+}
+.trainer h2{font-size:40px;margin-bottom:20px}
+.trainer p{color:#ccc;line-height:1.8;max-width:650px;margin:auto auto 25px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.contact-info p{color:#bbb;margin:20px 0;line-height:1.8}
+form{display:flex;flex-direction:column;gap:15px}
+input,textarea,select{
+width:100%;padding:15px;background:#171717;
+border:1px solid #333;color:white;border-radius:5px;
+font-size:15px;
+}
+textarea{min-height:130px;resize:vertical}
+footer{
+background:#050505;text-align:center;
+padding:30px;color:#888;border-top:1px solid #222;
+}
+footer span{color:var(--red)}
+#loginBox{
+display:none;position:fixed;inset:0;z-index:200;
+background:#000d;justify-content:center;align-items:center;
+padding:20px;
+}
+.login{
+background:#171717;padding:30px;
+width:100%;max-width:380px;border-radius:10px;
+}
+.login h2{margin-bottom:20px}
+.login input{margin:8px 0}
+.close{float:right;background:#333;padding:7px 12px}
+.mobile{display:none}
+@media(max-width:750px){
+header{padding:15px 5%}
+nav{display:none;position:absolute;top:65px;left:0;width:100%;
+background:#111;padding:20px;flex-direction:column}
+nav.show{display:flex}
+.mobile{display:block}
+.about,.contact{grid-template-columns:1fr}
+.hero{min-height:550px;padding:60px 6%}
+section{padding:65px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">IRON <span>FORCE</span></div>
+
+<button class="mobile" onclick="menu()">☰</button>
+
+<nav id="nav">
+<a href="#home" onclick="menu()">Home</a>
+<a href="#about" onclick="menu()">About</a>
+<a href="#services" onclick="menu()">Services</a>
+<a href="#plans" onclick="menu()">Plans</a>
+<a href="#contact" onclick="menu()">Contact</a>
+<button onclick="openLogin()">Login</button>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="gu">ગુજરાતી</option>
+</select>
+</nav>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+<div class="hero-content">
+<div class="tag">WELCOME TO IRON FORCE</div>
+<h1>BUILD YOUR<br><span>STRONGEST</span><br>SELF.</h1>
+<p>Train Hard. Stay Strong. Become Unstoppable.</p>
+<button onclick="document.getElementById('plans').scrollIntoView()">EXPLORE MEMBERSHIP</button>
+</div>
+</div>
+
+<section id="about">
+<div class="about">
+<div>
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900" alt="Gym training">
+</div>
+<div>
+<h2>ABOUT <span style="color:red">US</span></h2>
+<p>Welcome to IRON FORCE FITNESS, your fitness destination in Surat. Our goal is to help people build strength, confidence and a healthy lifestyle.</p>
+<div class="stats">
+<div><strong>100%</strong>Dedication</div>
+<div><strong>24/7</strong>Motivation</div>
+<div><strong>1</strong>Goal: Fitness</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="heading">
+<h2>OUR <span>SERVICES</span></h2>
+<p>Everything you need for your fitness journey.</p>
+</div>
+
+<div class="cards">
+<div class="card">
+<h3>🏋️ Strength Training</h3>
+<p>Build strength with structured resistance training.</p>
+</div>
+<div class="card">
+<h3>🔥 Weight Training</h3>
+<p>Improve fitness and build a consistent workout routine.</p>
+</div>
+<div class="card">
+<h3>💪 Personal Training</h3>
+<p>Get guidance and support from a fitness trainer.</p>
+</div>
+<div class="card">
+<h3>❤️ Cardio Fitness</h3>
+<p>Improve stamina and cardiovascular fitness.</p>
+</div>
+</div>
+</section>
+
+<section id="plans">
+<div class="heading">
+<h2>MEMBERSHIP <span>PLANS</span></h2>
+<p>Choose a plan that works for you.</p>
+</div>
+
+<div class="cards">
+<div class="card">
+<h3>MONTHLY</h3>
+<div class="price">₹999<small>/month</small></div>
+<ul>
+<li>Gym Access</li>
+<li>Basic Workout Guidance</li>
+<li>Fitness Support</li>
+</ul>
+<button onclick="selectPlan('Monthly')">JOIN NOW</button>
+</div>
+
+<div class="card">
+<h3>QUARTERLY</h3>
+<div class="price">₹2499<small>/3 months</small></div>
+<ul>
+<li>Gym Access</li>
+<li>Workout Guidance</li>
+<li>Fitness Support</li>
+</ul>
+<button onclick="selectPlan('Quarterly')">JOIN NOW</button>
+</div>
+
+<div class="card">
+<h3>YEARLY</h3>
+<div class="price">₹7999<small>/year</small></div>
+<ul>
+<li>Gym Access</li>
+<li>Workout Guidance</li>
+<li>Fitness Support</li>
+</ul>
+<button onclick="selectPlan('Yearly')">JOIN NOW</button>
+</div>
+</div>
+</section>
+
+<section class="trainer">
+<h2>YOUR FITNESS. YOUR <span style="color:red">POWER.</span></h2>
+<p>Every journey begins with a decision. Start building healthy habits and work towards your fitness goals with IRON FORCE FITNESS.</p>
+<button onclick="document.getElementById('contact').scrollIntoView()">GET STARTED</button>
+</section>
+
+<section id="contact">
+<div class="heading">
+<h2>CONTACT <span>US</span></h2>
+<p>Let's begin your fitness journey.</p>
+</div>
+
+<div class="contact">
+<div class="contact-info">
+<h2>IRON FORCE FITNESS</h2>
+<p>📍 Surat, Gujarat, India</p>
+<p>📞 Contact number: Add your number</p>
+<p>✉️ Email: Add your email</p>
+<p>🕒 Opening hours: Add your timings</p>
+</div>
+
+<form onsubmit="sendMessage(event)">
+<input id="name" placeholder="Your Name" required>
+<input id="phone" type="tel" placeholder="Phone Number" required>
+<input id="email" type="email" placeholder="Email Address">
+<textarea id="message" placeholder="Your Message" required></textarea>
+<button type="submit">SEND MESSAGE</button>
+</form>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 <span>IRON FORCE FITNESS</span>. All Rights Reserved.</p>
+<p>Built for Strength. Powered by Dedication.</p>
+</footer>
+
+<div id="loginBox">
+<div class="login">
+<button class="close" onclick="closeLogin()">✕</button>
+<h2>MEMBER LOGIN</h2>
+<input type="email" placeholder="Email Address">
+<input type="password" placeholder="Password">
+<button onclick="alert('Login system requires secure backend setup.')">LOGIN</button>
+<p style="color:#aaa;margin-top:15px;font-size:12px">Demo interface. Secure login is not connected yet.</p>
+</div>
+</div>
+
+<script>
+function menu(){
+document.getElementById('nav').classList.toggle('show');
+}
+
+function openLogin(){
+document.getElementById('loginBox').style.display='flex';
+}
+function closeLogin(){
+document.getElementById('loginBox').style.display='none';
+}
+
+function selectPlan(plan){
+document.getElementById('contact').scrollIntoView();
+document.getElementById('message').value="I am interested in the "+plan+" membership plan.";
+}
+
+function sendMessage(e){
+e.preventDefault();
+const name=document.getElementById('name').value;
+const phone=document.getElementById('phone').value;
+const email=document.getElementById('email').value;
+const message=document.getElementById('message').value;
+
+const text="Hello IRON FORCE FITNESS!\nName: "+name+
+"\nPhone: "+phone+"\nEmail: "+email+
+"\nMessage: "+message;
+
+alert("Contact form is ready. To receive messages, connect a backend or WhatsApp number.");
+}
+
+const translations={
+gu:{
+"HOME":"હોમ","ABOUT":"અમારા વિશે",
+"SERVICES":"સેવાઓ","PLANS":"પ્લાન",
+"CONTACT":"સંપર્ક"
+}
+};
+
+function changeLanguage(){
+const lang=document.getElementById('language').value;
+if(lang==="gu"){
+alert("ગુજરાતી ભાષા વિકલ્પ પસંદ કર્યો. સંપૂર્ણ ગુજરાતી અનુવાદ આગળના અપડેટમાં ઉમેરાશે.");
+}
+}
+</script>
+
+</body>
+  </html>
